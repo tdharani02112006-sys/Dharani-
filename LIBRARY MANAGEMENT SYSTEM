@@ -1,0 +1,76 @@
+from abc import ABC, abstractmethod
+class Library(ABC):
+    @abstractmethod
+    def display(self):
+        pass
+class Book(Library):
+    def __init__(self, book_id, title, author):
+        self.__book_id = book_id
+        self.__title = title
+        self.__author = author
+    def get_book_id(self):
+        return self.__book_id
+    def get_title(self):
+        return self.__title
+
+    def get_author(self):
+        return self.__author
+    def set_title(self, title):
+        self.__title = title
+
+    def set_author(self, author):
+        self.__author = author
+    def display(self):
+        print("\nBook ID :", self.__book_id)
+        print("Title   :", self.__title)
+        print("Author  :", self.__author)
+class IssuedBook(Book):
+    def __init__(self, book_id, title, author, student):
+        super().__init__(book_id, title, author)
+        self.__student = student
+
+    def get_student(self):
+        return self.__student
+    def set_student(self, student):
+
+        self.__student = student
+    def display(self):
+        super().display()
+        print("Issued To :", self.__student)
+def add_book():
+    book_id = int(input("Enter Book ID: "))
+    title = input("Enter Book Title: ")
+    author = input("Enter Author Name: ")
+    return Book(book_id, title, author)
+
+
+def issue_book():
+    book_id = int(input("Enter Book ID: "))
+    title = input("Enter Book Title: ")
+    author = input("Enter Author Name: ")
+    student = input("Enter Student Name: ")
+    return IssuedBook(book_id, title, author, student)
+
+
+while True:
+    print("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+    print("1. Add Book")
+    print("2. Issue Book")
+    print("3. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        book = add_book()
+        book.display()
+
+    elif choice == 2:
+        issued_book = issue_book()
+        issued_book.display()
+
+    elif choice == 3:
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice!")
